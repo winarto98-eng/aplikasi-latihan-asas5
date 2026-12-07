@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Soal ASAS 1 - Kelas 5 Koding dan Kecerdasan Artifisial (2026/2027)</title>
+<style>
+  :root {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --secondary: #f59e0b;
+    --secondary-dark: #d97706;
+    --purple: #7c3aed;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #fef3c7 100%);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  /* Start Screen */
+  .start-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.14);
+    border: 3px solid #7dd3fc;
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: #fef08a;
+    color: #854d0e;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 2px solid #facc15;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .headline-box {
+    background: linear-gradient(135deg, #0369a1, #2563eb, #7c3aed);
+    color: white;
+    padding: 22px 16px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+  }
+
+  .headline-box h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    color: #fde047;
+  }
+
+  .headline-box h2 {
+    font-size: 1.55rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .headline-box h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    opacity: 0.95;
+  }
+
+  .headline-meta {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .headline-year {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e0f2fe;
+  }
+
+  .info-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .pill {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .form-group {
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #0369a1;
+    font-size: 0.95rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #7dd3fc;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #15803d;
+    transition: transform 0.1s;
+    margin-top: 6px;
+  }
+
+  .btn-start:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #15803d;
+  }
+
+  /* Quiz Screen */
+  .quiz-screen {
+    display: none;
+    width: 100%;
+    padding-bottom: 88px;
+  }
+
+  .top-bar {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 2px solid #bae6fd;
+    margin-bottom: 12px;
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+  }
+
+  .student-info {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #0369a1;
+  }
+
+  .student-info span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .timer-box {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #b45309;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .timer-box.warning {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #dc2626;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  /* Map Toggle & Panel */
+  .map-toggle-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .btn-map {
+    background: #eff6ff;
+    border: 2px solid #60a5fa;
+    color: #1d4ed8;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .progress-text {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #334155;
+    background: white;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .question-map {
+    background: white;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 2px solid #93c5fd;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  @media (min-width: 500px) {
+    .map-grid {
+      grid-template-columns: repeat(10, 1fr);
+    }
+  }
+
+  .map-btn {
+    aspect-ratio: 1;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-btn.active {
+    border-color: #2563eb;
+    background: #dbeafe;
+    color: #1d4ed8;
+    transform: scale(1.06);
+  }
+
+  .map-btn.answered-correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #15803d;
+  }
+
+  .map-btn.answered-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+
+  /* Question Card */
+  .q-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border: 2.5px solid #bae6fd;
+  }
+
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #e2e8f0;
+  }
+
+  .q-num {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: white;
+    font-weight: 900;
+    padding: 5px 13px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  .q-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .tag-type {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+
+  .tag-level {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1px solid #c4b5fd;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    line-height: 1.62;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+
+  .q-table th, .q-table td {
+    border: 2px solid #93c5fd;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .q-table th {
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .svg-box {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+  }
+
+  .svg-caption {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 6px;
+  }
+
+  /* PG Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #1e293b;
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #60a5fa;
+  }
+
+  .opt-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .option-btn.selected-correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .option-btn.selected-correct .opt-letter {
+    background: var(--success);
+    color: white;
+  }
+
+  .option-btn.selected-wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .option-btn.selected-wrong .opt-letter {
+    background: var(--danger);
+    color: white;
+  }
+
+  .option-btn.reveal-correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+
+  .option-btn.reveal-correct .opt-letter {
+    background: var(--success);
+    color: white;
+  }
+
+  /* PG Kompleks (Multi-select checkboxes) */
+  .pgk-hint {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1.5px solid #c4b5fd;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .pgk-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #1e293b;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .pgk-item.checked {
+    background: #eff6ff;
+    border-color: #2563eb;
+  }
+
+  .pgk-item.pgk-correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .pgk-item.pgk-wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .pgk-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    background: white;
+    flex-shrink: 0;
+  }
+
+  .pgk-item.checked .pgk-box {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+  }
+
+  /* Text Inputs for Isian & Uraian */
+  .inputs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .input-row label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0369a1;
+  }
+
+  .text-answer {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #7dd3fc;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .text-answer:focus {
+    border-color: #0284c7;
+    background: #f0f9ff;
+  }
+
+  .text-answer:disabled {
+    background: #f1f5f9;
+    color: #334155;
+  }
+
+  .symbol-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    background: #f1f5f9;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .symbol-bar span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .sym-btn {
+    background: white;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: #0f172a;
+  }
+
+  .sym-btn:active {
+    background: #dbeafe;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #78350f;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #d97706;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .btn-check:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 14px;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .feedback-box.correct {
+    background: #dcfce7;
+    border: 2.5px solid #16a34a;
+    color: #14532d;
+  }
+
+  .feedback-box.wrong {
+    background: #fee2e2;
+    border: 2.5px solid #dc2626;
+    color: #7f1d1d;
+  }
+
+  .feedback-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-exp {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 2.5px solid #bae6fd;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 30;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: 740px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    padding: 12px 8px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .btn-prev {
+    background: #e2e8f0;
+    color: #334155;
+  }
+
+  .btn-prev:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-finish {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: 0 3px 0 #991b1b;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: white;
+    box-shadow: 0 3px 0 #1d4ed8;
+  }
+
+  .btn-next:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal-box {
+    background: white;
+    border-radius: 18px;
+    padding: 24px 20px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    border: 3px solid #f59e0b;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .modal-icon {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+
+  .modal-sub {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .btn-modal-cancel {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-modal-confirm {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Result Screen */
+  .result-screen {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+    padding-bottom: 30px;
+  }
+
+  .result-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 26px 20px;
+    text-align: center;
+    border: 3px solid #38bdf8;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 16px auto;
+    border: 6px solid #bae6fd;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+  }
+
+  .score-circle .label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .score-circle .val {
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .result-identity {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat-box {
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 800;
+  }
+
+  .stat-correct {
+    background: #dcfce7;
+    color: #15803d;
+    border: 2px solid #86efac;
+  }
+
+  .stat-wrong {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 2px solid #fca5a5;
+  }
+
+  .stat-num {
+    font-size: 1.6rem;
+    display: block;
+  }
+
+  .btn-review {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #78350f;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #d97706;
+    margin-bottom: 12px;
+  }
+
+  .btn-retry {
+    width: 100%;
+    padding: 12px;
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Full Review Section */
+  .review-list {
+    margin-top: 20px;
+    text-align: left;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .review-item {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    border-left: 6px solid #94a3b8;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .review-item.rev-correct {
+    border-left-color: #16a34a;
+  }
+
+  .review-item.rev-wrong {
+    border-left-color: #dc2626;
+  }
+
+  .rev-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+
+  .rev-q {
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .rev-ans {
+    font-size: 0.9rem;
+    background: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .rev-exp {
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- START SCREEN -->
+  <div id="startScreen" class="start-card">
+    <div class="badge-top">KURIKULUM MERDEKA • SEMESTER GANJIL</div>
+    <div class="headline-box">
+      <h1>APLIKASI SEDERHANA</h1>
+      <h2>LATIHAN SOAL ASAS 1</h2>
+      <h3>SEKOLAH DASAR</h3>
+      <div class="headline-meta">Kelas : 5 (Lima) • Koding dan Kecerdasan Artifisial (KKA)</div>
+      <div class="headline-year">Tahun Ajaran 2026/2027</div>
+    </div>
+
+    <div class="info-pills">
+      <div class="pill">📝 35 Soal (18 PG, 2 PG Kompleks, 10 Isian, 5 Uraian)</div>
+      <div class="pill">⏱️ Waktu: 120 Menit</div>
+      <div class="pill">🔊 Efek Suara Interaktif</div>
+    </div>
+
+    <div class="form-group">
+      <label for="inputNama">Nama Lengkap :</label>
+      <input type="text" id="inputNama" placeholder="Ketik nama lengkapmu di sini..." autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="inputKelas">Kelas :</label>
+      <input type="text" id="inputKelas" placeholder="Contoh: 5A / 5B / V" value="5" autocomplete="off">
+    </div>
+
+    <div id="startError" class="error-msg">⚠️ Harap isi Nama Lengkap dan Kelas terlebih dahulu!</div>
+
+    <button class="btn-start" onclick="startQuiz()">🚀 MULAI MENGERJAKAN</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="quiz-screen">
+    <div class="top-bar">
+      <div class="student-info">
+        <div id="dispNama">Nama Siswa</div>
+        <span id="dispKelas">Kelas 5 • KKA</span>
+      </div>
+      <div id="timerBox" class="timer-box">
+        <span>⏱️</span>
+        <span id="timerText">02:00:00</span>
+      </div>
+    </div>
+
+    <div class="map-toggle-bar">
+      <button class="btn-map" onclick="toggleMap()">🗺️ Peta Nomor Soal</button>
+      <div class="progress-text" id="progressText">Terjawab: 0 / 35</div>
+    </div>
+
+    <div id="questionMap" class="question-map" style="display: none;">
+      <div class="map-grid" id="mapGrid"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num" id="qNumLabel">Soal No. 1</div>
+        <div class="q-tags">
+          <span class="tag tag-type" id="qTypeLabel">Pilihan Ganda</span>
+          <span class="tag tag-level" id="qLevelLabel">Level L3</span>
+        </div>
+      </div>
+
+      <div class="q-text" id="qText"></div>
+
+      <div id="answerArea"></div>
+
+      <div id="feedbackBox" class="feedback-box">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div class="feedback-exp" id="feedbackExp"></div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-inner">
+        <button class="nav-btn btn-prev" id="btnPrev" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+        <button class="nav-btn btn-finish" onclick="openConfirmModal()">🏁 Selesai</button>
+        <button class="nav-btn btn-next" id="btnNext" onclick="nextQuestion()">Berikutnya ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="result-screen">
+    <div class="result-card">
+      <div class="badge-top">HASIL LATIHAN ASAS 1 • KKA KELAS 5</div>
+      <h2>Selamat, Latihan Selesai! 🎉</h2>
+
+      <div class="score-circle">
+        <span class="label">Nilai Akhir</span>
+        <span class="val" id="resScore">0</span>
+      </div>
+
+      <div class="result-identity" id="resIdentity"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box stat-correct">
+          <span class="stat-num" id="resCorrect">0</span>
+          ✅ Jawaban Benar
+        </div>
+        <div class="stat-box stat-wrong">
+          <span class="stat-num" id="resWrong">0</span>
+          ❌ Jawaban Salah
+        </div>
+      </div>
+
+      <button class="btn-review" onclick="toggleFullReview()">📖 Lihat Pembahasan Lengkap Seluruh Soal</button>
+      <button class="btn-retry" onclick="location.reload()">🔄 Ulangi Latihan dari Awal</button>
+
+      <div id="reviewList" class="review-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirmModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon">🤔</div>
+    <div class="modal-title">Apakah anda yakin akan mengumpulkan jawaban?</div>
+    <div class="modal-sub" id="modalSubText">Pastikan semua soal sudah kamu periksa dengan teliti ya!</div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeConfirmModal()">Teliti Jawaban Lagi</button>
+      <button class="btn-modal-confirm" onclick="finishQuiz()">Yakin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Web Audio API Sound Effects
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSound(type) {
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  if (type === 'correct') {
+    const freqs = [523.25, 659.25, 783.99, 1046.50];
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now + idx * 0.08);
+      gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.08);
+      osc.stop(now + idx * 0.08 + 0.36);
+    });
+  } else {
+    const freqs = [240, 180];
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(f, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.32);
+    });
+  }
+}
+
+// 35 Questions strictly mapped to Kisi-Kisi Koding dan Kecerdasan Artifisial (KKA) Kelas 5 ASAS 1 2026/2027
+const questions = [
+  // NO 1: PG | L3 | Pemecahan masalah dalam kehidupan sehari-hari
+  {
+    no: 1,
+    type: 'PG',
+    level: 'L3',
+    materi: 'Pemecahan masalah dalam kehidupan sehari-hari',
+    text: 'Pagi ini Raka bangun kesiangan sehingga hanya memiliki waktu <b>20 menit</b> sebelum bel sekolah berbunyi. Padahal ia harus mandi, memakai seragam, sarapan, dan menyiapkan buku pelajaran.<br>Langkah pemecahan masalah paling tepat dengan pendekatan berpikir komputasional agar Raka tidak terlambat adalah ....',
+    options: [
+      'Menonton televisi sebentar lalu berlari ke sekolah tanpa membawa tas',
+      'Membagi tugas menjadi bagian kecil, memilih pakaian & buku yang paling penting terlebih dahulu, lalu mengerjakannya secara berurutan dengan cepat',
+      'Mengerjakan semua tugas sambil bermain gim di ponsel agar lebih santai',
+      'Meminta orang tua mengantar terlebih dahulu baru mandi di sekolah'
+    ],
+    answer: 1,
+    explanation: 'Pemecahan masalah yang efektif dilakukan dengan memecah tugas menjadi bagian kecil (dekomposisi), menyaring hal paling penting (abstraksi), dan menjalankan urutan langkah secara efisien (algoritma).'
+  },
+  // NO 2: PG | L2 | Manfaat berpikir komputasional (situasi rekreasi)
+  {
+    no: 2,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Manfaat berpikir komputasional',
+    text: 'Keluarga Dinda berencana pergi rekreasi ke tempat wisata yang memiliki 6 wahana permainan dalam waktu 4 jam. Dengan menerapkan <b>berpikir komputasional</b> untuk menyusun rute kunjungan wahana, manfaat utama yang diperoleh keluarga Dinda adalah ....',
+    options: [
+      'Menghabiskan lebih banyak uang untuk membeli tiket baru',
+      'Menghemat waktu perjalanan antarwahana sehingga semua wahana dapat dikunjungi secara teratur dan efisien',
+      'Membuat perjalanan menjadi membingungkan karena terlalu banyak aturan',
+      'Menghindari semua wahana yang ada di tempat rekreasi'
+    ],
+    answer: 1,
+    explanation: 'Berpikir komputasional membantu merancang rute dan jadwal secara terstruktur sehingga kegiatan rekreasi menjadi lebih efisien, hemat waktu, dan teratur.'
+  },
+  // NO 3: PG | L2 | Dekomposisi (masalah pengemasan makanan)
+  {
+    no: 3,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Dekomposisi',
+    text: 'Kelas V mendapat tugas menyiapkan <b>60 kotak nasi</b> untuk kegiatan bakti sosial. Agar pekerjaan cepat selesai, ketua kelas membagi tugas menjadi: kelompok penanak nasi, kelompok pembuat lauk, kelompok pengisi kotak, dan kelompok pengecek akhir.<br>Tindakan ketua kelas tersebut merupakan contoh penerapan komponen berpikir komputasional yaitu ....',
+    options: [
+      'Abstraksi',
+      'Pengenalan Pola',
+      'Dekomposisi',
+      'Debugging'
+    ],
+    answer: 2,
+    explanation: 'Dekomposisi adalah memecah masalah atau pekerjaan besar (menyiapkan 60 kotak nasi) menjadi bagian-bagian tugas yang lebih kecil dan mudah dikerjakan.'
+  },
+  // NO 4: PG | L3 | Analisis pemecahan masalah berkaitan dengan prinsip dekomposisi
+  {
+    no: 4,
+    type: 'PG',
+    level: 'L3',
+    materi: 'Dekomposisi',
+    text: 'Panitia pentas seni sekolah mengalami kesulitan karena persiapan acara terasa sangat rumit dan banyak perlengkapan tertinggal.<br>Berdasarkan prinsip <b>dekomposisi</b>, analisis solusi terbaik yang harus dilakukan panitia adalah ....',
+    options: [
+      'Menggabungkan semua pekerjaan ke satu orang saja agar tidak perlu berkoordinasi',
+      'Memecah persiapan acara menjadi sub-bagian khusus seperti seksi panggung, konsumsi, kostum, dan jadwal tampil, lalu mendaftar rincian tugas tiap seksi',
+      'Menghapus seluruh daftar perlengkapan agar tidak pusing memikirkannya',
+      'Langsung memulai acara tanpa perencanaan pembagian tugas'
+    ],
+    answer: 1,
+    explanation: 'Dengan dekomposisi, masalah kompleks dipecah menjadi sub-masalah terpisah (panggung, konsumsi, kostum, jadwal) sehingga setiap bagian dapat dipantau dan diselesaikan tanpa ada yang tertinggal.'
+  },
+  // NO 5: PG | L3 | Pengenalan pola (jadwal keberangkatan kendaraan umum)
+  {
+    no: 5,
+    type: 'PG',
+    level: 'L3',
+    materi: 'Pengenalan pola (Pattern Recognition)',
+    text: 'Perhatikan jadwal keberangkatan bus sekolah dari terminal berikut ini:<br>• Bus 1: pukul <b>06.15</b><br>• Bus 2: pukul <b>06.30</b><br>• Bus 3: pukul <b>06.45</b><br>• Bus 4: pukul <b>07.00</b><br><br>Jika pola jadwal keberangkatan selalu tetap, maka <b>Bus 6</b> akan berangkat pada pukul ....',
+    options: [
+      '07.15',
+      '07.25',
+      '07.30',
+      '07.45'
+    ],
+    answer: 2,
+    explanation: 'Pola selisih keberangkatan antarbus adalah +15 menit. Bus 4 = 07.00, maka Bus 5 = 07.15, dan Bus 6 = 07.30.'
+  },
+  // NO 6: PG | L2 | Abstraksi (disajikan teks cerita)
+  {
+    no: 6,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Abstraksi',
+    text: 'Bacalah cerita berikut:<br><i>"Siti ingin pergi ke rumah nenek naik sepeda. Di sepanjang jalan terdapat banyak toko mainan yang berwarna-warni, pohon mangga yang berbuah lebat, kucing yang tidur di teras, serta papan petunjuk arah menuju Desa Sukamaju."</i><br><br>Jika Siti menerapkan prinsip <b>abstraksi</b> untuk sampai ke rumah nenek tepat waktu, informasi yang harus ia fokuskan adalah ....',
+    options: [
+      'Warna toko mainan dan jumlah kucing di teras',
+      'Papan petunjuk arah dan rute jalan menuju Desa Sukamaju',
+      'Banyaknya buah mangga di pinggir jalan',
+      'Bentuk pagar rumah warga yang dilewati'
+    ],
+    answer: 1,
+    explanation: 'Abstraksi berarti fokus pada informasi yang penting dan relevan (papan petunjuk arah dan rute jalan) serta mengabaikan detail yang tidak penting (kucing, pohon mangga, warna toko).'
+  },
+  // NO 7: PG | L3 | Algoritma (langkah acak membuat makanan)
+  {
+    no: 7,
+    type: 'PG',
+    level: 'L3',
+    materi: 'Algoritma',
+    text: 'Perhatikan langkah-langkah acak membuat teh manis hangat berikut:<br>1) Aduk hingga gula larut dan air berubah kecokelatan.<br>2) Masukkan 1 kantong teh celup dan 2 sendok gula pasir ke dalam gelas.<br>3) Tuangkan air panas secukupnya ke dalam gelas.<br>4) Angkat kantong teh celup dan teh manis hangat siap disajikan.<br><br>Urutan <b>algoritma</b> membuat teh manis hangat yang paling logis dan tepat adalah ....',
+    options: [
+      '2 - 3 - 1 - 4',
+      '3 - 1 - 2 - 4',
+      '2 - 1 - 3 - 4',
+      '1 - 2 - 3 - 4'
+    ],
+    answer: 0,
+    explanation: 'Urutan logis: masukkan teh & gula ke gelas (2) → tuang air panas (3) → aduk hingga larut (1) → angkat kantong teh dan sajikan (4).'
+  },
+  // NO 8: PG | L1 | Flowchart (tabel simbol dan fungsi flowchart)
+  {
+    no: 8,
+    type: 'PG',
+    level: 'L1',
+    materi: 'Flowchart',
+    text: 'Perhatikan tabel simbol dan fungsi diagram alir (<i>flowchart</i>) berikut:<table class="q-table"><tr><th>No</th><th>Simbol Flowchart</th><th>Fungsi</th></tr><tr><td>1</td><td>Oval / Terminator</td><td>a. Menyatakan proses pengolahan data</td></tr><tr><td>2</td><td>Persegi Panjang (Process)</td><td>b. Menyatakan titik mulai (Start) atau selesai (End)</td></tr><tr><td>3</td><td>Belah Ketupat (Decision)</td><td>c. Menyatakan pengambilan keputusan (Ya/Tidak)</td></tr></table>Pasangan simbol dan fungsi <i>flowchart</i> yang benar adalah ....',
+    options: [
+      '1-a, 2-b, 3-c',
+      '1-b, 2-a, 3-c',
+      '1-c, 2-a, 3-b',
+      '1-b, 2-c, 3-a'
+    ],
+    answer: 1,
+    explanation: 'Oval (Terminator) berfungsi untuk Mulai/Selesai (1-b); Persegi Panjang untuk Proses (2-a); Belah Ketupat untuk Keputusan/Percabangan (3-c).'
+  },
+  // NO 9: PG | L3 | Logika Percabangan (kondisi bersyarat matematis)
+  {
+    no: 9,
+    type: 'PG',
+    level: 'L3',
+    materi: 'Logika Percabangan',
+    text: 'Perhatikan aturan logika percabangan pada program kasir kantin berikut:<br>• <b>JIKA</b> total belanja ≥ Rp20.000, <b>MAKA</b> mendapat potongan harga Rp3.000.<br>• <b>SELAIN ITU</b>, tidak mendapat potongan harga.<br><br>Jika Lani membeli 2 porsi soto seharga Rp9.000 per porsi dan 1 es teh seharga Rp4.000, berapa uang yang harus dibayar Lani?',
+    options: [
+      'Rp18.000',
+      'Rp19.000',
+      'Rp22.000',
+      'Rp25.000'
+    ],
+    answer: 1,
+    explanation: 'Total belanja Lani = (2 × Rp9.000) + Rp4.000 = Rp22.000. Karena Rp22.000 ≥ Rp20.000 (kondisi JIKA terpenuhi), Lani mendapat potongan Rp3.000 → Rp22.000 - Rp3.000 = Rp19.000.'
+  },
+  // NO 10: PG | L2 | Cara kerja teknologi digital
+  {
+    no: 10,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Cara kerja teknologi digital',
+    text: 'Teknologi digital bekerja dengan cara mengubah berbagai informasi (teks, gambar, suara, dan video) menjadi kode angka biner yang terdiri atas dua digit, yaitu ....',
+    options: [
+      '1 dan 2',
+      '0 dan 1',
+      '0 dan 9',
+      'A dan B'
+    ],
+    answer: 1,
+    explanation: 'Sistem digital merepresentasikan dan memproses semua data dalam bentuk kode biner yang hanya menggunakan angka 0 dan 1.'
+  },
+  // NO 11: PG | L1 | Aktivitas yang memanfaatkan teknologi digital di sekolah
+  {
+    no: 11,
+    type: 'PG',
+    level: 'L1',
+    materi: 'Aktivitas yang memanfaatkan teknologi digital',
+    text: 'Berikut ini yang merupakan contoh aktivitas pemanfaatan <b>teknologi digital</b> di lingkungan sekolah adalah ....',
+    options: [
+      'Menulis catatan pelajaran di buku tulis menggunakan pensil',
+      'Mengerjakan kuis interaktif melalui tablet atau komputer di laboratorium sekolah',
+      'Menyapu halaman sekolah menggunakan sapu lidi',
+      'Bermain lompat tali karet saat jam istirahat'
+    ],
+    answer: 1,
+    explanation: 'Mengerjakan kuis interaktif menggunakan tablet atau komputer merupakan pemanfaatan perangkat dan aplikasi teknologi digital dalam pembelajaran.'
+  },
+  // NO 12: PG | L2 | Manfaat teknologi digital (pelestarian budaya daerah)
+  {
+    no: 12,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Manfaat teknologi digital',
+    text: 'Bacalah narasi berikut:<br><i>"Sanggar Tari Kusuma di Kabupaten Wonogiri rutin merekam latihan tari tradisional dan mengunggah video pertunjukannya ke media sosial dan situs web budaya."</i><br><br>Manfaat utama internet dan teknologi digital berdasarkan narasi tersebut adalah ....',
+    options: [
+      'Menggantikan tarian daerah dengan tarian luar negeri',
+      'Memperkenalkan dan melestarikan budaya daerah agar dikenal lebih luas oleh masyarakat',
+      'Membuat masyarakat malas menonton pertunjukan seni',
+      'Menghilangkan ciri khas tarian tradisional daerah'
+    ],
+    answer: 1,
+    explanation: 'Internet memudahkan penyebaran dokumentasi seni daerah secara luas sehingga generasi muda maupun masyarakat luar daerah dapat mengenal dan ikut melestarikan budaya lokal.'
+  },
+  // NO 13: PG | L3 | Dampak teknologi digital (analisis dampak negatif dan solusi pencegahan)
+  {
+    no: 13,
+    type: 'PG',
+    level: 'L3',
+    materi: 'Dampak teknologi digital',
+    text: 'Bima sering bermain gim daring di ponsel hingga larut malam. Akibatnya, mata Bima sering perih, badannya lemas, dan ia sulit berkonsentrasi saat belajar di kelas.<br>Analisis dampak negatif serta solusi pencegahan paling tepat untuk kasus Bima adalah ....',
+    options: [
+      'Dampak: kecanduan gim & gangguan kesehatan mata; Solusi: membuat jadwal batas waktu layar (screen time) dan beristirahat cukup',
+      'Dampak: kemampuan berhitung meningkat; Solusi: menambah durasi bermain gim di malam hari',
+      'Dampak: ponsel cepat rusak; Solusi: membeli ponsel baru dengan layar lebih besar',
+      'Dampak: tidur terlalu cepat; Solusi: meminjam ponsel teman saat di sekolah'
+    ],
+    answer: 0,
+    explanation: 'Penggunaan gawai berlebihan berdampak negatif pada kesehatan mata dan konsentrasi belajar. Solusinya adalah membatasi waktu penggunaan gawai (screen time) secara disiplin.'
+  },
+  // NO 14: PG | L1 | Perangkat keras (hardware) berdasarkan fungsinya
+  {
+    no: 14,
+    type: 'PG',
+    level: 'L1',
+    materi: 'Perangkat keras (hardware)',
+    text: 'Perangkat keras komputer yang berfungsi untuk menggerakkan kursor/penunjuk di layar monitor serta memilih ikon atau menu adalah ....',
+    options: [
+      'Printer',
+      'Mouse (Tetikus)',
+      'Speaker',
+      'Proyektor'
+    ],
+    answer: 1,
+    explanation: 'Mouse (tetikus) adalah perangkat masukan (input) yang digunakan untuk menggerakkan kursor dan melakukan klik pada layar komputer.'
+  },
+  // NO 15: PG | L2 | Perangkat lunak (software) pengolah kata/gambar
+  {
+    no: 15,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Perangkat lunak (software)',
+    text: 'Contoh perangkat lunak (<i>software</i>) yang digunakan untuk mengetik dan mengolah dokumen teks adalah ....',
+    options: [
+      'Microsoft Word dan Google Docs',
+      'Windows Media Player dan Spotify',
+      'Google Chrome dan Mozilla Firefox',
+      'Paint dan Tux Paint'
+    ],
+    answer: 0,
+    explanation: 'Microsoft Word dan Google Docs adalah perangkat lunak pengolah kata (word processor) untuk membuat dan mengedit dokumen teks.'
+  },
+  // NO 16: PG | L2 | Kasus membuat poster -> memilih software paling tepat
+  {
+    no: 16,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Perangkat lunak (software)',
+    text: 'Siti mendapat tugas membuat <b>poster digital</b> bertema "Hemat Energi Listrik" yang menarik dengan kombinasi teks warna-warni, ilustrasi, dan tata letak grafis.<br>Perangkat lunak (<i>software</i>) desain grafis yang paling tepat digunakan Siti adalah ....',
+    options: [
+      'Microsoft Excel',
+      'Canva',
+      'Calculator',
+      'Windows Explorer'
+    ],
+    answer: 1,
+    explanation: 'Canva adalah perangkat lunak/aplikasi desain grafis yang sangat tepat dan mudah digunakan untuk membuat poster digital.'
+  },
+  // NO 17: PG | L2 | Mengurutkan cara kerja komputer secara runtut
+  {
+    no: 17,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Cara kerja komputer',
+    text: 'Urutan prinsip kerja sistem komputer dari awal hingga menghasilkan informasi yang benar adalah ....',
+    options: [
+      'Output (Keluaran) → Process (Proses) → Input (Masukan)',
+      'Process (Proses) → Input (Masukan) → Output (Keluaran)',
+      'Input (Masukan) → Process (Proses) → Output (Keluaran)',
+      'Input (Masukan) → Output (Keluaran) → Process (Proses)'
+    ],
+    answer: 2,
+    explanation: 'Komputer bekerja secara berurutan mulai dari menerima data masukan (Input), mengolah data di CPU (Process), hingga menampilkan hasil (Output).'
+  },
+  // NO 18: PG | L1 | Ancaman informasi pribadi (data pribadi yang tidak boleh dibagikan)
+  {
+    no: 18,
+    type: 'PG',
+    level: 'L1',
+    materi: 'Ancaman informasi pribadi',
+    text: 'Berikut ini yang termasuk <b>data pribadi rahasia</b> dan <b>tidak boleh</b> dibagikan kepada orang asing di internet adalah ....',
+    options: [
+      'Hobi membaca buku cerita',
+      'Kata sandi (password) akun dan kode OTP',
+      'Warna favorit dan makanan kesukaan',
+      'Nama hewan peliharaan di rumah'
+    ],
+    answer: 1,
+    explanation: 'Kata sandi (password) dan kode OTP bersifat sangat rahasia karena dapat digunakan orang lain untuk membajak akun pribadi.'
+  },
+  // NO 19: PG KOMPLEKS | L2 | Mengelompokkan perangkat keras masukan (input) dan keluaran (output)
+  {
+    no: 19,
+    type: 'PG Kompleks',
+    level: 'L2',
+    materi: 'Perangkat keras (hardware)',
+    text: 'Perhatikan daftar perangkat keras komputer berikut:<br>1) Keyboard<br>2) Monitor<br>3) Mikrofon<br>4) Printer<br><br>Pilihlah <b>2 pernyataan pengelompokan yang BENAR</b> di bawah ini!',
+    options: [
+      'Keyboard dan Mikrofon termasuk perangkat masukan (Input)',
+      'Monitor dan Printer termasuk perangkat keluaran (Output)',
+      'Keyboard dan Printer termasuk perangkat masukan (Input)',
+      'Monitor dan Mikrofon termasuk perangkat keluaran (Output)'
+    ],
+    answers: [0, 1],
+    explanation: 'Keyboard dan Mikrofon berfungsi memasukkan data/suara ke komputer (Input). Monitor dan Printer berfungsi menampilkan/mencetak hasil olahan komputer (Output).'
+  },
+  // NO 20: PG KOMPLEKS | L3 | Upaya menjaga keamanan informasi pribadi (tautan undian palsu)
+  {
+    no: 20,
+    type: 'PG Kompleks',
+    level: 'L3',
+    materi: 'Upaya menjaga keamanan informasi pribadi',
+    text: 'Edo menerima pesan dari nomor tidak dikenal yang berisi tulisan: <i>"Selamat! Kamu memenangkan hadiah ponsel baru. Segera klik tautan ini dan masukkan nama lengkap, alamat rumah, serta kata sandi akunmu!"</i><br><br>Pilihlah <b>2 tindakan pencegahan (preventif) yang TEPAT</b> yang harus dilakukan Edo!',
+    options: [
+      'Tidak mengeklik tautan (link) mencurigakan tersebut',
+      'Segera mengisi data pribadi agar hadiah cepat dikirim',
+      'Melaporkan pesan tersebut kepada orang tua atau guru lalu memblokir pengirimnya',
+      'Membagikan tautan undian tersebut ke grup kelas'
+    ],
+    answers: [0, 2],
+    explanation: 'Pesan undian palsu adalah modus penipuan (phishing). Tindakan pencegahannya adalah jangan mengeklik tautan mencurigakan, jangan mengisi data pribadi, serta melapor ke orang tua/guru dan memblokir nomor pengirim.'
+  },
+
+  // NO 21: ISIAN | L2 | Pengenalan pola (deret angka)
+  {
+    no: 21,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Pengenalan pola',
+    text: 'Perhatikan deret angka berikut ini:<br><div style="font-size:1.25rem; text-align:center; padding:10px; background:#eff6ff; border-radius:10px; margin:8px 0;"><b>4, &nbsp; 9, &nbsp; 14, &nbsp; 19, &nbsp; ..... , &nbsp; .....</b></div>Tuliskan <b>2 angka berikutnya</b> untuk meneruskan pola deret tersebut!',
+    inputs: [
+      { label: 'Angka ke-5:', placeholder: 'Ketik angka...', accepted: ['24'] },
+      { label: 'Angka ke-6:', placeholder: 'Ketik angka...', accepted: ['29'] }
+    ],
+    explanation: 'Pola bilangan selalu bertambah 5 (+5): 4 + 5 = 9, 9 + 5 = 14, 14 + 5 = 19, 19 + 5 = 24, dan 24 + 5 = 29.'
+  },
+  // NO 22: ISIAN | L3 | Algoritma (melengkapi langkah kosong proses penanaman tumbuhan)
+  {
+    no: 22,
+    type: 'Isian Singkat',
+    level: 'L3',
+    materi: 'Algoritma',
+    text: 'Perhatikan algoritma menanam biji kacang hijau di dalam pot berikut:<br>1. Siapkan pot kecil dan isi dengan tanah gembur.<br>2. Buat lubang kecil di tengah tanah.<br>3. <b>[ .................................................... ]</b><br>4. Tutup kembali lubang dengan tanah tipis.<br>5. Siram dengan air secukupnya dan letakkan di tempat terang.<br><br>Lengkapilah langkah ke-3 yang kosong di atas!',
+    inputs: [
+      {
+        label: 'Langkah ke-3:',
+        placeholder: 'Contoh: Masukkan biji kacang hijau ke dalam lubang',
+        accepted: ['masukkan biji', 'masukkan biji kacang hijau', 'masukkan biji kacang hijau ke dalam lubang', 'tanam biji', 'masukkan benih', 'letakkan biji di lubang', 'masukkan biji ke lubang']
+      }
+    ],
+    customValidator: (vals) => {
+      const v = vals[0].toLowerCase();
+      return (v.includes('biji') || v.includes('benih') || v.includes('bibit')) && (v.includes('masuk') || v.includes('letak') || v.includes('taruh') || v.includes('tanam') || v.includes('isi'));
+    },
+    explanation: 'Setelah membuat lubang pada tanah (langkah 2) dan sebelum menutup lubang (langkah 4), langkah ke-3 adalah memasukkan biji/benih kacang hijau ke dalam lubang.'
+  },
+  // NO 23: ISIAN | L1 | Abstraksi (menjelaskan prinsip abstraksi)
+  {
+    no: 23,
+    type: 'Isian Singkat',
+    level: 'L1',
+    materi: 'Abstraksi',
+    text: 'Dalam berpikir komputasional, proses menyaring dan memfokuskan diri hanya pada informasi yang <b>penting</b> serta mengabaikan hal-hal yang tidak relevan disebut prinsip ....',
+    inputs: [
+      { label: 'Nama Prinsip:', placeholder: 'Ketik 1 kata...', accepted: ['abstraksi'] }
+    ],
+    explanation: 'Abstraksi adalah prinsip menyederhanakan masalah dengan mengambil informasi penting dan mengabaikan detail yang tidak diperlukan.'
+  },
+  // NO 24: ISIAN | L2 | Logika Pengulangan (contoh sederhana logika dasar pengulangan)
+  {
+    no: 24,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Logika Pengulangan',
+    text: 'Perhatikan instruksi berikut:<br><i>"Ulangi sebanyak <b>4 kali</b>: Tepuk tangan 2 kali!"</i><br>Jika instruksi pengulangan (<i>looping</i>) tersebut dijalankan, berapa <b>jumlah seluruh tepuk tangan</b> yang dilakukan?',
+    inputs: [
+      { label: 'Jumlah tepuk tangan (angka saja):', placeholder: 'Contoh: 6', accepted: ['8', '8 kali', '8 tepuk tangan'] }
+    ],
+    explanation: 'Pengulangan 4 kali dengan masing-masing 2 tepuk tangan menghasilkan: 4 × 2 = 8 kali tepuk tangan.'
+  },
+  // NO 25: ISIAN | L2 | Flowchart (tabel simbol dan fungsi flowchart)
+  {
+    no: 25,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Flowchart',
+    text: 'Perhatikan simbol dan fungsi <i>flowchart</i> berikut:<table class="q-table"><tr><th>Simbol</th><th>Nama Simbol</th><th>Fungsi</th></tr><tr><td style="text-align:center;">➡️</td><td>Garis Alir (Flowline)</td><td><b>[ X ]</b></td></tr><tr><td style="text-align:center;">▱</td><td>Jajar Genjang (Input/Output)</td><td><b>[ Y ]</b></td></tr></table>Tuliskan fungsi simbol <b>X</b> dan <b>Y</b>!',
+    inputs: [
+      { label: 'Fungsi X (Garis Alir):', placeholder: 'Contoh: Menunjukkan arah aliran proses' },
+      { label: 'Fungsi Y (Jajar Genjang):', placeholder: 'Contoh: Menyatakan masukan atau keluaran data' }
+    ],
+    customValidator: (vals) => {
+      const x = vals[0].toLowerCase();
+      const y = vals[1].toLowerCase();
+      const okX = x.includes('arah') || x.includes('alur') || x.includes('hubungan') || x.includes('urutan');
+      const okY = y.includes('input') || y.includes('output') || y.includes('masuk') || y.includes('keluar') || y.includes('data');
+      return okX && okY;
+    },
+    explanation: 'Garis alir (X) berfungsi menunjukkan arah aliran/urutan proses. Jajar genjang (Y) berfungsi menyatakan proses masukan (input) atau keluaran (output) data.'
+  },
+  // NO 26: ISIAN | L2 | Manfaat teknologi digital (disajikan teks)
+  {
+    no: 26,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Manfaat teknologi digital',
+    text: 'Bacalah teks singkat berikut:<br><i>"Dahulu mengirim surat ke luar kota memerlukan waktu berhari-hari melalui pos. Kini dengan adanya surel (email) dan aplikasi pesan instan di ponsel pintar, pesan dapat terkirim dalam hitungan detik."</i><br><br>Berdasarkan teks tersebut, teknologi digital memberikan manfaat besar dalam bidang ....',
+    inputs: [
+      { label: 'Bidang manfaat teknologi digital:', placeholder: 'Contoh: Komunikasi', accepted: ['komunikasi', 'telekomunikasi', 'berkomunikasi', 'pengiriman pesan'] }
+    ],
+    explanation: 'Pengiriman pesan secara cepat melalui surel dan aplikasi pesan instan merupakan manfaat teknologi digital di bidang komunikasi.'
+  },
+  // NO 27: ISIAN | L1 | Perangkat keras (hardware) -> menyebutkan fungsi
+  {
+    no: 27,
+    type: 'Isian Singkat',
+    level: 'L1',
+    materi: 'Perangkat keras (hardware)',
+    text: 'Tuliskan fungsi utama dari perangkat keras komputer <b>Printer</b>!',
+    inputs: [
+      { label: 'Fungsi Printer:', placeholder: 'Ketik fungsi printer...' }
+    ],
+    customValidator: (vals) => {
+      const v = vals[0].toLowerCase();
+      return v.includes('cetak') || v.includes('print') || v.includes('kertas');
+    },
+    explanation: 'Printer berfungsi untuk mencetak dokumen, teks, atau gambar dari komputer ke media kertas.'
+  },
+  // NO 28: ISIAN | L2 | Perangkat lunak (software) -> disajikan gambar menjelaskan fungsi software
+  {
+    no: 28,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Perangkat lunak (software)',
+    text: 'Perhatikan gambar ikon perangkat lunak berikut ini:<div class="svg-box"><svg width="90" height="90" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="16" fill="#2563eb"/><rect x="24" y="24" width="52" height="10" rx="3" fill="#ffffff"/><rect x="24" y="42" width="52" height="8" rx="3" fill="#bfdbfe"/><rect x="24" y="56" width="40" height="8" rx="3" fill="#bfdbfe"/><rect x="24" y="70" width="46" height="8" rx="3" fill="#bfdbfe"/></svg><div class="svg-caption">Ikon Aplikasi Pengolah Kata (Dokumen Teks)</div></div>Jelaskan fungsi utama dari jenis perangkat lunak pada gambar tersebut!',
+    inputs: [
+      { label: 'Fungsi Perangkat Lunak:', placeholder: 'Contoh: Membuat dan mengedit dokumen teks' }
+    ],
+    customValidator: (vals) => {
+      const v = vals[0].toLowerCase();
+      return v.includes('ketik') || v.includes('tulis') || v.includes('dokumen') || v.includes('kata') || v.includes('surat') || v.includes('teks');
+    },
+    explanation: 'Perangkat lunak pengolah kata berfungsi untuk mengetik, membuat, mengedit, dan memformat dokumen teks seperti surat atau laporan.'
+  },
+  // NO 29: ISIAN | L3 | Upaya menjaga keamanan informasi pribadi -> syarat kata sandi kuat
+  {
+    no: 29,
+    type: 'Isian Singkat',
+    level: 'L3',
+    materi: 'Upaya menjaga keamanan informasi pribadi',
+    text: 'Bacalah teks berikut:<br><i>"Sari ingin membuat akun belajar daring. Agar akunnya tidak mudah ditebak oleh peretas (hacker), ia harus membuat kata sandi (password) yang kuat."</i><br><br>Tuliskan <b>3 syarat kriteria</b> membuat kata sandi yang kuat!',
+    inputs: [
+      { label: 'Syarat 1 (panjang karakter):', placeholder: 'Contoh: Minimal 8 karakter' },
+      { label: 'Syarat 2 (kombinasi huruf):', placeholder: 'Contoh: Gabungan huruf besar dan kecil' },
+      { label: 'Syarat 3 (angka/simbol & kerahasiaan):', placeholder: 'Contoh: Mengandung angka dan simbol (@, #, !)' }
+    ],
+    customValidator: (vals) => {
+      const all = vals.join(' ').toLowerCase();
+      const hasLength = all.includes('8') || all.includes('delapan') || all.includes('panjang');
+      const hasLetter = all.includes('huruf') || all.includes('besar') || all.includes('kecil') || all.includes('kapital');
+      const hasNumSym = all.includes('angka') || all.includes('simbol') || all.includes('karakter') || all.includes('tanggal');
+      return (hasLength || hasLetter) && hasNumSym;
+    },
+    explanation: 'Syarat kata sandi yang kuat antara lain: (1) Minimal terdiri dari 8 karakter, (2) Menggunakan kombinasi huruf besar dan huruf kecil, (3) Menyertakan angka dan simbol khusus (seperti @, #, !) serta tidak menggunakan tanggal lahir.'
+  },
+  // NO 30: ISIAN | L1 | Ancaman informasi pribadi -> mengidentifikasi salah satu ancaman
+  {
+    no: 30,
+    type: 'Isian Singkat',
+    level: 'L1',
+    materi: 'Ancaman informasi pribadi',
+    text: 'Upaya penipuan di internet dengan cara mengirim tautan (<i>link</i>) atau pesan palsu yang menyerupai situs resmi untuk mencuri data pribadi korban disebut ....',
+    inputs: [
+      { label: 'Istilah Ancaman Digital:', placeholder: 'Contoh: Phishing', accepted: ['phishing', 'pishing', 'pencurian data', 'penipuan online', 'peretasan'] }
+    ],
+    explanation: 'Phishing adalah kejahatan digital berupa pengelabuan menggunakan pesan atau tautan palsu untuk mencuri data sensitif seperti kata sandi dan informasi pribadi.'
+  },
+
+  // NO 31: URAIAN | L3 | Pemecahan masalah dalam kehidupan sehari-hari
+  {
+    no: 31,
+    type: 'Uraian',
+    level: 'L3',
+    materi: 'Pemecahan masalah dalam kehidupan sehari-hari',
+    text: '<b>Permasalahan:</b><br>Meja belajar Andi di rumah sangat berantakan. Buku pelajaran, alat tulis, kertas gambar, dan mainan kecil tercampur menjadi satu sehingga Andi selalu kesulitan saat mencari buku PR.<br><br>Rancanglah langkah pemecahan masalah tersebut menggunakan <b>3 tahapan berpikir komputasional</b> (Dekomposisi, Abstraksi, dan Algoritma)!',
+    inputs: [
+      { label: '1. Tahap Dekomposisi (memilah kelompok barang):', placeholder: 'Contoh: Memisahkan buku, alat tulis, dan mainan...' },
+      { label: '2. Tahap Abstraksi (menyaring barang penting di meja):', placeholder: 'Contoh: Menyimpan mainan ke kotak mainan, menyisakan alat belajar...' },
+      { label: '3. Tahap Algoritma (urutan menata meja):', placeholder: 'Contoh: Susun buku dari terbesar, masukkan pensil ke tempat pensil...' }
+    ],
+    customValidator: (vals) => {
+      return vals[0].trim().length >= 8 && vals[1].trim().length >= 8 && vals[2].trim().length >= 8;
+    },
+    explanation: '1) Dekomposisi: Memilah barang berdasarkan jenisnya (buku, alat tulis, kertas, mainan). 2) Abstraksi: Menyingkirkan barang yang tidak berhubungan dengan belajar (mainan) dari meja. 3) Algoritma: Menata buku secara urut di rak meja dan memasukkan alat tulis ke wadahnya.'
+  },
+  // NO 32: URAIAN | L2 | Algoritma (urutan langkah membuat makanan)
+  {
+    no: 32,
+    type: 'Uraian',
+    level: 'L2',
+    materi: 'Algoritma',
+    text: 'Perhatikan langkah-langkah acak membuat <b>roti bakar cokelat</b> berikut ini:<br>• <b>(A)</b> Oleskan selai cokelat secara merata di atas permukaan roti.<br>• <b>(B)</b> Siapkan 2 lembar roti tawar, selai cokelat, dan margarin.<br>• <b>(C)</b> Panggang roti di atas teflon hingga berwarna kecokelatan, lalu angkat dan sajikan.<br>• <b>(D)</b> Tutup dengan lembar roti tawar lainnya lalu olesi bagian luar roti dengan margarin.<br><br>Tuliskan urutan huruf algoritma yang benar dari langkah ke-1 sampai langkah ke-4!',
+    inputs: [
+      { label: 'Urutan Langkah ke-1 (huruf):', placeholder: 'A / B / C / D', accepted: ['b'] },
+      { label: 'Urutan Langkah ke-2 (huruf):', placeholder: 'A / B / C / D', accepted: ['a'] },
+      { label: 'Urutan Langkah ke-3 (huruf):', placeholder: 'A / B / C / D', accepted: ['d'] },
+      { label: 'Urutan Langkah ke-4 (huruf):', placeholder: 'A / B / C / D', accepted: ['c'] }
+    ],
+    explanation: 'Urutan yang benar adalah B - A - D - C: Siapkan bahan (B) → Oles selai cokelat (A) → Tutup roti dan oles margarin (D) → Panggang hingga matang dan sajikan (C).'
+  },
+  // NO 33: URAIAN | L2 | Manfaat teknologi digital dalam aktivitas sehari-hari beserta manfaatnya
+  {
+    no: 33,
+    type: 'Uraian',
+    level: 'L2',
+    materi: 'Manfaat teknologi digital',
+    text: 'Sebutkan <b>2 contoh penggunaan teknologi digital</b> dalam aktivitas sehari-hari di rumah beserta manfaatnya masing-masing!',
+    inputs: [
+      { label: 'Contoh 1 & Manfaatnya:', placeholder: 'Contoh: Video call untuk berkomunikasi dengan keluarga jauh...' },
+      { label: 'Contoh 2 & Manfaatnya:', placeholder: 'Contoh: Aplikasi belajar daring untuk mencari materi pelajaran...' }
+    ],
+    customValidator: (vals) => {
+      return vals[0].trim().length >= 10 && vals[1].trim().length >= 10;
+    },
+    explanation: 'Contoh penggunaan teknologi digital sehari-hari: (1) Panggilan video (video call) untuk berkomunikasi tatap muka jarak jauh dengan keluarga; (2) Platform video edukasi/e-book untuk menambah pengetahuan dan membantu belajar.'
+  },
+  // NO 34: URAIAN | L2 | Tabel rumpang perangkat keras dan lunak beserta fungsinya berdasarkan gambar
+  {
+    no: 34,
+    type: 'Uraian',
+    level: 'L2',
+    materi: 'Perangkat keras dan lunak komputer',
+    text: 'Perhatikan gambar perangkat komputer dan lengkapi tabel rumpang <b>(1, 2, dan 3)</b> berikut ini!<div class="svg-box" style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:10px;"><div><svg width="70" height="60" viewBox="0 0 80 65"><rect x="10" y="8" width="60" height="40" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><rect x="34" y="48" width="12" height="8" fill="#64748b"/><rect x="24" y="56" width="32" height="4" rx="2" fill="#475569"/></svg><div class="svg-caption">Gambar A: Monitor</div></div><div><svg width="70" height="60" viewBox="0 0 80 65"><circle cx="40" cy="32" r="24" fill="#f97316"/><circle cx="40" cy="32" r="14" fill="#ffffff"/><circle cx="40" cy="32" r="7" fill="#2563eb"/></svg><div class="svg-caption">Gambar B: Peramban Web (Browser)</div></div></div><table class="q-table"><tr><th>Perangkat</th><th>Jenis (Hardware / Software)</th><th>Fungsi Utama</th></tr><tr><td>Monitor</td><td><b>[ 1 ]</b></td><td>Menampilkan tampilan visual/gambar di layar</td></tr><tr><td>Peramban Web (Browser)</td><td><b>[ 2 ]</b></td><td><b>[ 3 ]</b></td></tr></table>',
+    inputs: [
+      { label: 'Isian [1] Jenis Monitor:', placeholder: 'Hardware / Perangkat Keras', accepted: ['hardware', 'perangkat keras'] },
+      { label: 'Isian [2] Jenis Browser:', placeholder: 'Software / Perangkat Lunak', accepted: ['software', 'perangkat lunak'] },
+      { label: 'Isian [3] Fungsi Browser:', placeholder: 'Contoh: Mengakses dan menjelajahi situs web di internet' }
+    ],
+    customValidator: (vals) => {
+      const v1 = vals[0].toLowerCase();
+      const v2 = vals[1].toLowerCase();
+      const v3 = vals[2].toLowerCase();
+      const ok1 = v1.includes('hardware') || v1.includes('keras');
+      const ok2 = v2.includes('software') || v2.includes('lunak');
+      const ok3 = v3.includes('internet') || v3.includes('web') || v3.includes('cari') || v3.includes('jelajah') || v3.includes('buka');
+      return ok1 && ok2 && ok3;
+    },
+    explanation: '[1] Monitor adalah Hardware (Perangkat Keras). [2] Peramban Web (Browser) adalah Software (Perangkat Lunak). [3] Browser berfungsi untuk mengakses, membuka, dan menjelajahi halaman web di internet.'
+  },
+  // NO 35: URAIAN | L3 | Studi kasus upaya menjaga keamanan informasi pribadi
+  {
+    no: 35,
+    type: 'Uraian',
+    level: 'L3',
+    materi: 'Upaya menjaga keamanan informasi pribadi',
+    text: '<b>Studi Kasus:</b><br>Rani suka mengunggah foto ke media sosial. Suatu hari ia hendak mengunggah foto kartu pelajar yang menampilkan <b>NISN, alamat lengkap rumah, dan nomor telepon orang tuanya</b>, serta menggunakan komputer umum di warnet tanpa keluar (<i>logout</i>) dari akunnya.<br><br>Analisislah <b>2 kesalahan</b> Rani pada kasus tersebut dan jelaskan <b>upaya perbaikan</b> untuk menjaga keamanan informasi pribadinya!',
+    inputs: [
+      { label: 'Kesalahan 1 & Upaya Perbaikannya:', placeholder: 'Contoh: Mengunggah kartu pelajar yang berisi data pribadi -> Jangan bagikan data sensitif...' },
+      { label: 'Kesalahan 2 & Upaya Perbaikannya:', placeholder: 'Contoh: Tidak logout di komputer umum -> Selalu keluar (logout) setelah memakai perangkat umum...' }
+    ],
+    customValidator: (vals) => {
+      return vals[0].trim().length >= 10 && vals[1].trim().length >= 10;
+    },
+    explanation: 'Kesalahan 1: Mengunggah foto kartu pelajar yang memuat alamat dan nomor telepon pribadi (Upaya: jangan mengunggah dokumen identitas pribadi ke media sosial publik). Kesalahan 2: Meninggalkan komputer umum tanpa logout (Upaya: selalu klik keluar/logout setiap selesai menggunakan perangkat umum).'
+  }
+];
+
+let currentIdx = 0;
+let userState = questions.map(() => ({
+  answered: false,
+  isCorrect: false,
+  selectedOption: null,
+  selectedOptions: [],
+  textAnswers: []
+}));
+let activeInputEl = null;
+let timerSeconds = 120 * 60; // 120 minutes = 7200 seconds
+let timerInterval = null;
+let studentName = '';
+let studentClass = '';
+
+function startQuiz() {
+  const namaVal = document.getElementById('inputNama').value.trim();
+  const kelasVal = document.getElementById('inputKelas').value.trim();
+  const errEl = document.getElementById('startError');
+
+  if (!namaVal || !kelasVal) {
+    errEl.style.display = 'block';
+    return;
+  }
+
+  errEl.style.display = 'none';
+  studentName = namaVal;
+  studentClass = kelasVal;
+
+  document.getElementById('dispNama').textContent = studentName;
+  document.getElementById('dispKelas').textContent = 'Kelas ' + studentClass + ' • KKA';
+
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+
+  buildMap();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    updateTimerDisplay();
+    if (timerSeconds <= 300) {
+      document.getElementById('timerBox').classList.add('warning');
+    }
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      finishQuiz(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const hrs = Math.floor(timerSeconds / 3600);
+  const mins = Math.floor((timerSeconds % 3600) / 60);
+  const secs = timerSeconds % 60;
+  const formatted =
+    String(hrs).padStart(2, '0') + ':' +
+    String(mins).padStart(2, '0') + ':' +
+    String(secs).padStart(2, '0');
+  document.getElementById('timerText').textContent = formatted;
+}
+
+function buildMap() {
+  const grid = document.getElementById('mapGrid');
+  grid.innerHTML = '';
+  questions.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'map-btn';
+    btn.id = 'map-btn-' + idx;
+    btn.textContent = q.no;
+    btn.onclick = () => {
+      renderQuestion(idx);
+    };
+    grid.appendChild(btn);
+  });
+  updateMapStatus();
+}
+
+function toggleMap() {
+  const mapEl = document.getElementById('questionMap');
+  mapEl.style.display = mapEl.style.display === 'none' ? 'block' : 'none';
+}
+
+function updateMapStatus() {
+  let answeredCount = 0;
+  questions.forEach((_, idx) => {
+    const btn = document.getElementById('map-btn-' + idx);
+    if (!btn) return;
+    btn.className = 'map-btn';
+    if (idx === currentIdx) btn.classList.add('active');
+    if (userState[idx].answered) {
+      answeredCount++;
+      btn.classList.add(userState[idx].isCorrect ? 'answered-correct' : 'answered-wrong');
+    }
+  });
+  document.getElementById('progressText').textContent = `Terjawab: ${answeredCount} / ${questions.length}`;
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  const q = questions[idx];
+  const state = userState[idx];
+
+  document.getElementById('qNumLabel').textContent = `Soal No. ${q.no}`;
+  document.getElementById('qTypeLabel').textContent = q.type === 'PG' ? 'Pilihan Ganda' : q.type;
+  document.getElementById('qLevelLabel').textContent = `Level ${q.level}`;
+  document.getElementById('qText').innerHTML = q.text;
+
+  const area = document.getElementById('answerArea');
+  area.innerHTML = '';
+  activeInputEl = null;
+
+  if (q.type === 'PG') {
+    const list = document.createElement('div');
+    list.className = 'options-list';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    q.options.forEach((opt, optIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.disabled = state.answered;
+
+      if (state.answered) {
+        if (optIdx === q.answer) {
+          btn.classList.add(state.selectedOption === optIdx ? 'selected-correct' : 'reveal-correct');
+        } else if (optIdx === state.selectedOption) {
+          btn.classList.add('selected-wrong');
+        }
+      }
+
+      btn.innerHTML = `<span class="opt-letter">${letters[optIdx]}</span><span>${opt}</span>`;
+      btn.onclick = () => handlePGOption(optIdx);
+      list.appendChild(btn);
+    });
+
+    area.appendChild(list);
+  } else if (q.type === 'PG Kompleks') {
+    const hint = document.createElement('div');
+    hint.className = 'pgk-hint';
+    hint.textContent = '☑️ Pilihan Ganda Kompleks: Klik untuk memilih lebih dari satu jawaban yang benar, lalu tekan "Periksa Jawaban".';
+    area.appendChild(hint);
+
+    const list = document.createElement('div');
+    list.className = 'options-list';
+
+    q.options.forEach((opt, optIdx) => {
+      const isChecked = state.selectedOptions.includes(optIdx);
+      const item = document.createElement('div');
+      item.className = 'pgk-item' + (isChecked ? ' checked' : '');
+
+      if (state.answered) {
+        const isKey = q.answers.includes(optIdx);
+        if (isKey) {
+          item.classList.add('pgk-correct');
+        } else if (isChecked && !isKey) {
+          item.classList.add('pgk-wrong');
+        }
+      }
+
+      item.innerHTML = `<div class="pgk-box">${isChecked ? '✓' : ''}</div><span>${opt}</span>`;
+      if (!state.answered) {
+        item.onclick = () => togglePGKOption(optIdx);
+      }
+      list.appendChild(item);
+    });
+
+    area.appendChild(list);
+
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'btn-check';
+    checkBtn.style.marginTop = '12px';
+    checkBtn.textContent = state.answered ? '✔️ Jawaban Sudah Diperiksa' : '✔️ Periksa Jawaban';
+    checkBtn.disabled = state.answered;
+    checkBtn.onclick = handlePGKCheck;
+    area.appendChild(checkBtn);
+  } else {
+    // Isian Singkat or Uraian
+    if (q.symbols && q.symbols.length > 0) {
+      const symBar = document.createElement('div');
+      symBar.className = 'symbol-bar';
+      symBar.innerHTML = '<span>⌨️ Tombol Simbol Bantu (klik untuk memasukkan):</span>';
+      q.symbols.forEach(sym => {
+        const sBtn = document.createElement('button');
+        sBtn.type = 'button';
+        sBtn.className = 'sym-btn';
+        sBtn.textContent = sym;
+        sBtn.onclick = () => insertSymbol(sym);
+        symBar.appendChild(sBtn);
+      });
+      area.appendChild(symBar);
+    }
+
+    const inputsWrap = document.createElement('div');
+    inputsWrap.className = 'inputs-container';
+
+    q.inputs.forEach((inpCfg, inpIdx) => {
+      const row = document.createElement('div');
+      row.className = 'input-row';
+
+      const lbl = document.createElement('label');
+      lbl.textContent = inpCfg.label;
+
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'text-answer';
+      inp.id = `text-ans-${inpIdx}`;
+      inp.placeholder = inpCfg.placeholder || 'Ketik jawaban...';
+      inp.value = state.textAnswers[inpIdx] || '';
+      inp.disabled = state.answered;
+
+      inp.onfocus = () => {
+        activeInputEl = inp;
+      };
+
+      if (inpIdx === 0) activeInputEl = inp;
+
+      row.appendChild(lbl);
+      row.appendChild(inp);
+      inputsWrap.appendChild(row);
+    });
+
+    area.appendChild(inputsWrap);
+
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'btn-check';
+    checkBtn.textContent = state.answered ? '✔️ Jawaban Sudah Diperiksa' : '✔️ Periksa Jawaban';
+    checkBtn.disabled = state.answered;
+    checkBtn.onclick = handleTextCheck;
+    area.appendChild(checkBtn);
+  }
+
+  // Feedback box
+  const fbBox = document.getElementById('feedbackBox');
+  const fbTitle = document.getElementById('feedbackTitle');
+  const fbExp = document.getElementById('feedbackExp');
+
+  if (state.answered) {
+    fbBox.style.display = 'block';
+    fbBox.className = 'feedback-box ' + (state.isCorrect ? 'correct' : 'wrong');
+    fbTitle.innerHTML = state.isCorrect ? '✅ JAWABAN BENAR!' : '❌ JAWABAN SALAH!';
+    fbExp.innerHTML = `<strong>Pembahasan:</strong> ${q.explanation}`;
+  } else {
+    fbBox.style.display = 'none';
+  }
+
+  // Navigation buttons state
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === questions.length - 1;
+
+  updateMapStatus();
+}
+
+function insertSymbol(sym) {
+  if (!activeInputEl || activeInputEl.disabled) return;
+  const start = activeInputEl.selectionStart || activeInputEl.value.length;
+  const end = activeInputEl.selectionEnd || activeInputEl.value.length;
+  const text = activeInputEl.value;
+  activeInputEl.value = text.slice(0, start) + sym + text.slice(end);
+  activeInputEl.focus();
+  activeInputEl.selectionStart = activeInputEl.selectionEnd = start + sym.length;
+}
+
+function handlePGOption(optIdx) {
+  const q = questions[currentIdx];
+  if (userState[currentIdx].answered) return;
+
+  const isCorrect = optIdx === q.answer;
+  userState[currentIdx] = {
+    answered: true,
+    isCorrect: isCorrect,
+    selectedOption: optIdx,
+    selectedOptions: [],
+    textAnswers: []
+  };
+
+  playSound(isCorrect ? 'correct' : 'wrong');
+  renderQuestion(currentIdx);
+}
+
+function togglePGKOption(optIdx) {
+  if (userState[currentIdx].answered) return;
+  const arr = userState[currentIdx].selectedOptions;
+  const pos = arr.indexOf(optIdx);
+  if (pos === -1) {
+    arr.push(optIdx);
+  } else {
+    arr.splice(pos, 1);
+  }
+  renderQuestion(currentIdx);
+}
+
+function handlePGKCheck() {
+  const q = questions[currentIdx];
+  const st = userState[currentIdx];
+  if (st.answered) return;
+
+  if (st.selectedOptions.length === 0) {
+    alert('Pilih minimal satu pernyataan terlebih dahulu ya!');
+    return;
+  }
+
+  const chosen = [...st.selectedOptions].sort((a, b) => a - b);
+  const key = [...q.answers].sort((a, b) => a - b);
+  const isCorrect = chosen.length === key.length && chosen.every((v, i) => v === key[i]);
+
+  st.answered = true;
+  st.isCorrect = isCorrect;
+
+  playSound(isCorrect ? 'correct' : 'wrong');
+  renderQuestion(currentIdx);
+}
+
+function normalizeStr(s, removeSpaces) {
+  let res = s.trim().toLowerCase();
+  if (removeSpaces) {
+    res = res.replace(/\s+/g, '');
+  } else {
+    res = res.replace(/\s+/g, ' ');
+  }
+  return res;
+}
+
+function handleTextCheck() {
+  const q = questions[currentIdx];
+  if (userState[currentIdx].answered) return;
+
+  const rawValues = [];
+  for (let i = 0; i < q.inputs.length; i++) {
+    const val = document.getElementById(`text-ans-${i}`).value;
+    if (!val.trim()) {
+      alert('Harap isi semua kotak jawaban terlebih dahulu ya!');
+      return;
+    }
+    rawValues.push(val);
+  }
+
+  let isCorrect = false;
+  if (q.customValidator) {
+    isCorrect = q.customValidator(rawValues);
+  } else {
+    const matchedNormalized = new Set();
+    let allValid = true;
+    for (let i = 0; i < q.inputs.length; i++) {
+      const userNorm = normalizeStr(rawValues[i], q.normalizeSpace);
+      const acceptedNorms = q.inputs[i].accepted.map(a => normalizeStr(a, q.normalizeSpace));
+      if (!acceptedNorms.includes(userNorm)) {
+        allValid = false;
+        break;
+      }
+      matchedNormalized.add(userNorm);
+    }
+    if (allValid && q.requireDistinct) {
+      isCorrect = matchedNormalized.size === q.inputs.length;
+    } else {
+      isCorrect = allValid;
+    }
+  }
+
+  userState[currentIdx] = {
+    answered: true,
+    isCorrect: isCorrect,
+    selectedOption: null,
+    selectedOptions: [],
+    textAnswers: rawValues
+  };
+
+  playSound(isCorrect ? 'correct' : 'wrong');
+  renderQuestion(currentIdx);
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    renderQuestion(currentIdx - 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < questions.length - 1) {
+    renderQuestion(currentIdx + 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function openConfirmModal() {
+  const unanswered = userState.filter(s => !s.answered).length;
+  const subEl = document.getElementById('modalSubText');
+  if (unanswered > 0) {
+    subEl.textContent = `Masih ada ${unanswered} soal yang belum dijawab. Apakah kamu tetap ingin mengumpulkan?`;
+  } else {
+    subEl.textContent = 'Semua 35 soal sudah kamu kerjakan! Siap melihat nilaimu?';
+  }
+  document.getElementById('confirmModal').style.display = 'flex';
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirmModal').style.display = 'none';
+}
+
+function finishQuiz(isTimeout = false) {
+  closeConfirmModal();
+  if (timerInterval) clearInterval(timerInterval);
+
+  if (isTimeout) {
+    alert('⏰ Waktu pengerjaan 120 menit telah habis! Jawabanmu otomatis dikumpulkan.');
+  }
+
+  const total = questions.length;
+  const correctCount = userState.filter(s => s.isCorrect).length;
+  const wrongCount = total - correctCount;
+  const finalScore = Math.round((correctCount / total) * 100);
+
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+
+  document.getElementById('resScore').textContent = finalScore;
+  document.getElementById('resIdentity').textContent = `Nama: ${studentName} • Kelas: ${studentClass} • KKA`;
+  document.getElementById('resCorrect').textContent = correctCount;
+  document.getElementById('resWrong').textContent = wrongCount;
+
+  buildFullReview();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildFullReview() {
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  questions.forEach((q, idx) => {
+    const st = userState[idx];
+    const item = document.createElement('div');
+    item.className = 'review-item ' + (st.isCorrect ? 'rev-correct' : 'rev-wrong');
+
+    let userAnsText = '<em>Belum dijawab</em>';
+    let keyAnsText = '';
+
+    if (q.type === 'PG') {
+      if (st.answered && st.selectedOption !== null) {
+        userAnsText = `${letters[st.selectedOption]}. ${q.options[st.selectedOption]}`;
+      }
+      keyAnsText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+    } else if (q.type === 'PG Kompleks') {
+      if (st.answered && st.selectedOptions.length > 0) {
+        userAnsText = st.selectedOptions.map(i => q.options[i]).join('; ');
+      }
+      keyAnsText = q.answers.map(i => q.options[i]).join('; ');
+    } else {
+      if (st.answered && st.textAnswers.length > 0) {
+        userAnsText = st.textAnswers.join(' | ');
+      }
+      keyAnsText = q.inputs.map(inp => inp.accepted ? inp.accepted[0] : 'Sesuai kriteria').join(' | ');
+    }
+
+    item.innerHTML = `
+      <div class="rev-head">
+        <span>Soal No. ${q.no} (${q.type} • ${q.level})</span>
+        <span>${st.isCorrect ? '✅ Benar' : '❌ Salah'}</span>
+      </div>
+      <div class="rev-q">${q.text}</div>
+      <div class="rev-ans">
+        Jawabanmu: ${userAnsText}<br>
+        Kunci Jawaban: ${keyAnsText}
+      </div>
+      <div class="rev-exp"><strong>Pembahasan:</strong> ${q.explanation}</div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function toggleFullReview() {
+  const list = document.getElementById('reviewList');
+  if (list.style.display === 'none' || list.style.display === '') {
+    list.style.display = 'flex';
+  } else {
+    list.style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>
